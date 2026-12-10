@@ -299,8 +299,9 @@ node scripts/audit-page.mjs <课程.html>          # 真浏览器审计，7 项
 | `scripts/validate-route.mjs` | 汇总页静态检查（12 项）：零外链、引擎内联、六块齐全、今天该学是算出来的、依赖无环、天文件存在 |
 | `scripts/audit-route.mjs` | 汇总页浏览器审计（8 项）：进度联动、撤销、全完成、数据损坏、localStorage 禁用、窄屏触控 |
 | `scripts/audit-page.mjs` | 浏览器审计（7 项）：运行时报错、零外部请求、横向溢出、文字裁切、深色对比度、练习真能点、自动回放真能跑完 |
+| `scripts/validate-landing.mjs` | 落地页检查（8 项）：首屏是否内嵌真课程而非截图、本地链接是否都能打开、卡片数是否和课程数一致、是否零外部资源、窄屏与裸 `1fr` 撑宽 |
 | `references/audit-page.md` | 审计工具说明，含它实际抓到过的 bug |
-| `examples/` | 7 份不同视觉方向的合格产物，兼回归测试 |
+| `examples/` | 7 份不同视觉方向的合格产物，兼回归测试；`index.html` 落地页把它们做成能直接试的在线预览 |
 | `examples/route-5days/` | 一条完整的 5 天示例路线（汇总页 + 5 节日课），验证跨文件进度联动 |
 
 ---

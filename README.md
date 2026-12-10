@@ -23,6 +23,10 @@
 
 > **说出你想学什么，拿到一节能动手探索、通过练习检查理解的交互课程。**
 
+<p align="center">
+  <a href="https://yoruniubi.github.io/knowvori/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E9%A2%84%E8%A7%88-%E7%9B%B4%E6%8E%A5%E6%8B%96%E4%B8%80%E6%8B%96-2ea44f?style=flat-square&logo=googlechrome&logoColor=white" alt="在线预览落地页"></a>
+</p>
+
 一节课不是一篇文章，也不是一张漂亮网页，而是一个**围绕具体学习目标设计的微型学习环境**：能操作、能预测、能看见自己算错在哪、能在一道没见过的新题上把学到的东西用出来。
 
 ## 30 秒开始

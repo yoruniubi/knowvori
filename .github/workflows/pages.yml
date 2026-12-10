@@ -1,0 +1,60 @@
+name: Deploy landing page to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 只保留最新一次部署，避免旧提交回退线上页面
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          set -eu
+          mkdir -p _site
+          # 落地页与它引用的资源
+          cp index.html _site/
+          cp -r docs _site/docs
+          # 课程本身也要能点开：落地页里的相对链接指向 skills/knowvori/examples/
+          mkdir -p _site/skills/knowvori
+          cp -r skills/knowvori/examples _site/skills/knowvori/examples
+          # 不发布构建脚本与参考文档，减小体积
+          echo "built: $(find _site -type f | wc -l) files"
+
+      - name: Check no external requests in shipped HTML
+        run: |
+          set -eu
+          # 课程承诺零外部请求；部署前确认落地页和课程都没被塞进外链
+          if grep -rnE '<(script|img|iframe)[^>]+src="https?://' _site --include='*.html' | grep -v 'img.shields.io'; then
+            echo "发现外部资源引用，拒绝部署"
+            exit 1
+          fi
+          echo "零外部请求检查通过"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

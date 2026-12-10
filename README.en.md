@@ -23,6 +23,10 @@
 
 > **Say what you want to learn. Get a hands-on lesson you can explore and check yourself on.**
 
+<p align="center">
+  <a href="https://yoruniubi.github.io/knowvori/"><img src="https://img.shields.io/badge/live_preview-poke_at_it_now-2ea44f?style=flat-square&logo=googlechrome&logoColor=white" alt="Live preview landing page"></a>
+</p>
+
 A lesson is not an article, and not a pretty web page. It is a **small learning environment built around one concrete goal**: you operate something, you predict what happens, you see exactly where your calculation went wrong, and you apply the idea to a question you have never seen.
 
 ## Quick start
